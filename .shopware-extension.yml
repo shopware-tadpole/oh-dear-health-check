@@ -1,0 +1,6 @@
+# This plugin is not published in the Shopware Store, so the Store-only listing
+# metadata (manufacturer and support links) is not required for its builds.
+validation:
+  ignore:
+    - identifier: 'metadata.manufacturer'
+    - identifier: 'metadata.support'
