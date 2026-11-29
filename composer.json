@@ -4,6 +4,14 @@
   "type": "shopware-platform-plugin",
   "version": "1.0.0",
   "license": "MIT",
+  "authors": [
+    {
+      "name": "mariusfaber98"
+    },
+    {
+      "name": "Fabian Blechschmidt"
+    }
+  ],
   "require": {
     "php": "^8.2",
     "shopware/core": "~6.6.0"
@@ -13,6 +21,10 @@
     "label": {
       "de-DE": "OhDear Health Check",
       "en-GB": "OhDear Health Check"
+    },
+    "description": {
+      "de-DE": "Health-Check-Endpunkt für das Oh Dear Application Monitoring: meldet Rückstau in der Message Queue und überfällige Scheduled Tasks, per Secret-Header geschützt. Mit CLI-Bericht.",
+      "en-GB": "Health check endpoint for Oh Dear application monitoring: reports message queue backlog and overdue scheduled tasks, secured by a secret header. Includes a CLI health report."
     }
   },
   "autoload": {
