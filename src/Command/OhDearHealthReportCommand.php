@@ -39,6 +39,7 @@ class OhDearHealthReportCommand extends Command
             $table->addRow([$check['label'], $status, $check['notificationMessage']]);
         }
         $table->render();
+
         return Command::SUCCESS;
     }
 }

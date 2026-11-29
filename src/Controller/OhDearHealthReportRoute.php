@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Tadpole\OhDear\Controller;
 
-use Shopware\Core\Framework\Routing\Annotation\Acl;
-use Shopware\Core\Framework\Routing\Annotation\RouteScope;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Annotation\Route;
 use Tadpole\OhDear\Service\OhDearHealthReportService;
@@ -26,6 +24,7 @@ class OhDearHealthReportRoute
     public function load(): JsonResponse
     {
         $healthReport = $this->ohDearHealthReportService->getHealthChecksArray();
+
         return new JsonResponse($healthReport);
     }
 }

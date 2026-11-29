@@ -80,7 +80,7 @@ class HealthCheckStruct extends Struct
     }
 
     /**
-     * @param  array<string, int|string>  $meta
+     * @param array<string, int|string> $meta
      */
     public function setMeta(array $meta): void
     {

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tadpole\OhDear\Check;
 
-use DateTimeImmutable;
 use Shopware\Core\Framework\Api\Context\SystemSource;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
@@ -19,11 +18,10 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Tadpole\OhDear\Enum\HealthStatus;
 use Tadpole\OhDear\Struct\HealthCheckStruct;
 
-use function sprintf;
-
 readonly class ScheduledTaskCheck implements HealthCheck
 {
     private const MAX_RUNTIME_BEFORE_WARNING_IN_MINUTES = 10;
+
     private HealthCheckStruct $statusData;
 
     public function __construct(
@@ -55,8 +53,8 @@ readonly class ScheduledTaskCheck implements HealthCheck
         )->getEntities();
         \assert($scheduledTasks instanceof ScheduledTaskCollection);
 
-        $mustRunBefore = (new DateTimeImmutable())->modify(
-            sprintf('-%d minutes', self::MAX_RUNTIME_BEFORE_WARNING_IN_MINUTES)
+        $mustRunBefore = (new \DateTimeImmutable())->modify(
+            \sprintf('-%d minutes', self::MAX_RUNTIME_BEFORE_WARNING_IN_MINUTES)
         );
         // EntityCollection::filter() returns a new collection, it does not filter in place.
         $scheduledTasks = $this->filterOldScheduledTaskImplementations($scheduledTasks);
@@ -64,13 +62,14 @@ readonly class ScheduledTaskCheck implements HealthCheck
 
         if ($scheduledTasks->count() === 0) {
             $this->createAllFineResponse();
+
             return;
         }
 
         $maxOverdueTime = $this->getMaxOverdueTimestamp($scheduledTasks);
 
         $this->collectOverdueTasks(
-            (int)ceil(($maxOverdueTime - $mustRunBefore->getTimestamp()) / 60) * -1,
+            (int) ceil(($maxOverdueTime - $mustRunBefore->getTimestamp()) / 60) * -1,
             $scheduledTasks
         );
     }
@@ -91,9 +90,9 @@ readonly class ScheduledTaskCheck implements HealthCheck
 
     private function filterTasksWhichRanOnTime(
         ScheduledTaskCollection $scheduledTasks,
-        DateTimeImmutable $mustRunBefore
+        \DateTimeImmutable $mustRunBefore
     ): ScheduledTaskCollection {
-        return $scheduledTasks->filter(static fn(ScheduledTaskEntity $task) => $task->getNextExecutionTime() < $mustRunBefore);
+        return $scheduledTasks->filter(static fn (ScheduledTaskEntity $task) => $task->getNextExecutionTime() < $mustRunBefore);
     }
 
     private function createAllFineResponse(): void
@@ -103,12 +102,12 @@ readonly class ScheduledTaskCheck implements HealthCheck
         $this->statusData->setShortSummary('Scheduled task running fine.');
         $this->statusData->setMeta([
             'Scheduled tasks overdue in min' => 0,
-            'Tasks overdue' => ''
+            'Tasks overdue' => '',
         ]);
     }
 
     /**
-     * @param  ScheduledTaskCollection&EntityCollection<ScheduledTaskEntity>  $scheduledTasks
+     * @param ScheduledTaskCollection&EntityCollection<ScheduledTaskEntity> $scheduledTasks
      */
     private function getMaxOverdueTimestamp(ScheduledTaskCollection $scheduledTasks): mixed
     {
@@ -128,8 +127,8 @@ readonly class ScheduledTaskCheck implements HealthCheck
             'Scheduled tasks overdue in min' => $overDueInMinutes,
             'Tasks overdue' => implode(
                 "\n",
-                $tasksOverdue->map(static fn(ScheduledTaskEntity $task) => $task->getName())
-            )
+                $tasksOverdue->map(static fn (ScheduledTaskEntity $task) => $task->getName())
+            ),
         ]);
     }
 }

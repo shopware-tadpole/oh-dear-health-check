@@ -15,14 +15,14 @@ class OhDearRouteScope extends AbstractRouteScope implements ApiContextRouteScop
 {
     final public const ID = 'ohdear-api';
 
-    public function __construct(private readonly SystemConfigService $systemConfigService)
-    {
-    }
-
     /**
      * @var array<string>
      */
     protected $allowedPaths = ['rest', 'api', 'sw-domain-hash.html'];
+
+    public function __construct(private readonly SystemConfigService $systemConfigService)
+    {
+    }
 
     public function isAllowed(Request $request): bool
     {

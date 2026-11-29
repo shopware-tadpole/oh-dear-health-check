@@ -4,13 +4,9 @@ declare(strict_types=1);
 
 namespace Tadpole\OhDear\Check;
 
-use DateTime;
 use Doctrine\DBAL\Connection;
-use Exception;
 use Tadpole\OhDear\Enum\HealthStatus;
 use Tadpole\OhDear\Struct\HealthCheckStruct;
-
-use function is_string;
 
 readonly class QueueSizeCheck implements HealthCheck
 {
@@ -30,14 +26,14 @@ readonly class QueueSizeCheck implements HealthCheck
             $queueSizeCheckStruct->setNotificationMessage('The Queue is empty');
             $queueSizeCheckStruct->setShortSummary('0 mins');
             $queueSizeCheckStruct->setMeta([
-                'queueDuration' => 0
+                'queueDuration' => 0,
             ]);
 
             return $queueSizeCheckStruct;
         }
 
         // Get difference between $oldestMessage and now
-        $now = new DateTime();
+        $now = new \DateTime();
         $diff = $now->diff($oldestMessage);
         $diffInMinutes = $diff->days * 24 * 60 + $diff->h * 60 + $diff->i;
 
@@ -49,37 +45,38 @@ readonly class QueueSizeCheck implements HealthCheck
             );
             $queueSizeCheckStruct->setShortSummary($diffInMinutes . ' mins');
             $queueSizeCheckStruct->setMeta([
-                'queueDuration' => $diffInMinutes
+                'queueDuration' => $diffInMinutes,
             ]);
         } elseif ($diffInMinutes > 15) {
             $queueSizeCheckStruct->setStatus(HealthStatus::WARNING);
             $queueSizeCheckStruct->setNotificationMessage('The queue takes too long to be processed.');
             $queueSizeCheckStruct->setShortSummary($diffInMinutes . ' mins');
             $queueSizeCheckStruct->setMeta([
-                'queueDuration' => $diffInMinutes
+                'queueDuration' => $diffInMinutes,
             ]);
         } else {
             $queueSizeCheckStruct->setStatus(HealthStatus::OK);
             $queueSizeCheckStruct->setNotificationMessage('The queue is fine');
             $queueSizeCheckStruct->setShortSummary($diffInMinutes . ' mins');
             $queueSizeCheckStruct->setMeta([
-                'queueDuration' => $diffInMinutes
+                'queueDuration' => $diffInMinutes,
             ]);
         }
+
         return $queueSizeCheckStruct;
     }
 
-    private function getQueueOldestMessage(): false|DateTime
+    private function getQueueOldestMessage(): false|\DateTime
     {
         /** @var string|false $oldestMessageAt */
         $oldestMessageAt = $this->connection->fetchOne(
             'SELECT available_at FROM messenger_messages WHERE available_at < UTC_TIMESTAMP() ORDER BY available_at ASC LIMIT 1'
         );
 
-        if (is_string($oldestMessageAt)) {
+        if (\is_string($oldestMessageAt)) {
             try {
-                return new DateTime($oldestMessageAt . ' UTC');
-            } catch (Exception $e) {
+                return new \DateTime($oldestMessageAt . ' UTC');
+            } catch (\Exception $e) {
                 return false;
             }
         } else {
