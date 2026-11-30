@@ -24,6 +24,12 @@ jobs:
           import json, subprocess, sys, xml.etree.ElementTree as ET
           import yaml
 
+          # Symfony YAML uses custom tags (!tagged_iterator, !service, !php/const, ...). safe_load
+          # rejects any unknown tag, so accept them all (value ignored) - this checks syntax only.
+          class Loader(yaml.SafeLoader):
+              pass
+          Loader.add_multi_constructor('!', lambda loader, suffix, node: None)
+
           EXT = ('.yml', '.yaml', '.xml', '.json')
           out = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, check=True).stdout.decode()
           # *.dist files (phpunit.xml.dist, phpcs.xml.dist, ...) count as what they end in before .dist
@@ -39,7 +45,7 @@ jobs:
                       elif kind(f).endswith('.xml'):
                           ET.parse(fh)
                       else:
-                          list(yaml.safe_load_all(fh))
+                          list(yaml.load_all(fh, Loader=Loader))
               except Exception as e:
                   errors += 1
                   print(f'INVALID {f}: {e}')
