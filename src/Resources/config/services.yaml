@@ -27,6 +27,14 @@ services:
         tags:
             - oh_dear.health_check
 
+    Tadpole\OhDear\Check\SitemapCheck:
+        arguments:
+            $connection: '@Doctrine\DBAL\Connection'
+            $systemConfigService: '@Shopware\Core\System\SystemConfig\SystemConfigService'
+            $sitemapFilesystem: '@shopware.filesystem.sitemap'
+        tags:
+            - oh_dear.health_check
+
     Tadpole\OhDear\Service\OhDearHealthReportService:
         arguments:
             - !tagged_iterator oh_dear.health_check

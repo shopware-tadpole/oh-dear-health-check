@@ -23,8 +23,8 @@
       "en-GB": "OhDear Health Check"
     },
     "description": {
-      "de-DE": "Health-Check-Endpunkt für das Oh Dear Application Monitoring: meldet Rückstau in der Message Queue und überfällige Scheduled Tasks, per Secret-Header geschützt. Mit CLI-Bericht.",
-      "en-GB": "Health check endpoint for Oh Dear application monitoring: reports message queue backlog and overdue scheduled tasks, secured by a secret header. Includes a CLI health report."
+      "de-DE": "Health-Check-Endpunkt für das Oh Dear Application Monitoring: meldet Rückstau in der Message Queue, überfällige Scheduled Tasks, Produktexporte und Sitemaps, per Secret-Header geschützt. Mit CLI-Bericht.",
+      "en-GB": "Health check endpoint for Oh Dear application monitoring: reports message queue backlog and overdue scheduled tasks, product exports and sitemaps, secured by a secret header. Includes a CLI health report."
     }
   },
   "autoload": {
