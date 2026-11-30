@@ -7,6 +7,8 @@ einer flachen Liste der Änderungen.
 
 # Unreleased
 
+- Neue Prüfung: per Scheduled Task erzeugte Produktexporte, die überfällig sind (Intervall + 2 Stunden).
+- Neue Prüfung: Sitemaps aktiver Storefronts, die fehlen oder älter als das Intervall der Sitemap-Aufgabe + 2 Stunden sind.
 - Behoben: Der Befehl für den Health-Report stürzt nicht mehr ab.
 - Behoben: Die Prüfung der geplanten Aufgaben ignoriert inaktive und übersprungene Aufgaben und meldet nur tatsächlich überfällige.
 - Die unfertige Sitemap-Prüfung, durch die jeder Report fehlschlug, wurde entfernt.
