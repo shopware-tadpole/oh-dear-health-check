@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tadpole\OhDear\Controller;
 
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Tadpole\OhDear\Service\OhDearHealthReportService;
 
 #[Route(defaults: ['_routeScope' => ['ohdear-api']])]
