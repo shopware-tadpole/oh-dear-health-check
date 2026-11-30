@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/symfony/dependency-injection/7.4/Loader/schema/services.schema.json
+services:
+    _defaults:
+        autowire: true
+
+    Tadpole\OhDear\RouteScope\OhDearRouteScope:
+        arguments:
+            - '@Shopware\Core\System\SystemConfig\SystemConfigService'
+        tags:
+            - shopware.route_scope
+
+    Tadpole\OhDear\Check\QueueSizeCheck:
+        arguments:
+            - '@Doctrine\DBAL\Connection'
+        tags:
+            - oh_dear.health_check
+
+    Tadpole\OhDear\Check\ScheduledTaskCheck:
+        arguments:
+            $parameterBag: '@parameter_bag'
+        tags:
+            - oh_dear.health_check
+
+    Tadpole\OhDear\Service\OhDearHealthReportService:
+        arguments:
+            - !tagged_iterator oh_dear.health_check
+
+    Tadpole\OhDear\Command\OhDearHealthReportCommand:
+        arguments:
+            - '@Tadpole\OhDear\Service\OhDearHealthReportService'
+        tags:
+            - console.command
+
+    Tadpole\OhDear\Controller\OhDearHealthReportRoute:
+        arguments:
+            - '@Tadpole\OhDear\Service\OhDearHealthReportService'
+        tags:
+            - controller.service_arguments
