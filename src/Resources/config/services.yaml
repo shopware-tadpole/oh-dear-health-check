@@ -21,6 +21,12 @@ services:
         tags:
             - oh_dear.health_check
 
+    Tadpole\OhDear\Check\ProductExportCheck:
+        arguments:
+            - '@Doctrine\DBAL\Connection'
+        tags:
+            - oh_dear.health_check
+
     Tadpole\OhDear\Service\OhDearHealthReportService:
         arguments:
             - !tagged_iterator oh_dear.health_check
